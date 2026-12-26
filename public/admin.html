@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0a0908">
+  <title>Dashboard — Bunny</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..600&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <script src="/js/config.js" defer></script>
+  <script src="/vendor/supabase.js" defer></script>
+  <script src="/vendor/tus.min.js" defer></script>
+  <script src="/js/admin/main.js" type="module"></script>
+</head>
+<body>
+  <p class="boot" id="boot" role="status">Loading dashboard…</p>
+
+  <main class="login" id="login-view" hidden>
+    <form class="login__card" id="login-form">
+      <p class="logo">BUNNY</p>
+      <h1>Admin sign in</h1>
+      <p class="muted">Private area. There is no public registration.</p>
+      <div><label for="login-email">Email</label>
+        <input id="login-email" name="email" type="email" autocomplete="username" required></div>
+      <div><label for="login-password">Password</label>
+        <input id="login-password" name="password" type="password" autocomplete="current-password" required></div>
+      <button class="btn btn--gold btn--block" type="submit">Sign in</button>
+      <p class="status" id="login-status" role="alert"></p>
+      <a href="/">Back to the website</a>
+    </form>
+  </main>
+
+  <div id="app-view" hidden>
+    <header class="top">
+      <a class="logo" href="/">BUNNY</a>
+      <nav class="tabs" aria-label="Dashboard sections">
+        <button type="button" class="tab" data-tab="videos">Videos</button>
+        <button type="button" class="tab" data-tab="categories">Categories</button>
+        <button type="button" class="tab" data-tab="settings">Settings</button>
+        <button type="button" class="tab" data-tab="enquiries">Client Enquiries <span class="badge" id="badge" hidden></span></button>
+      </nav>
+      <div class="top__right">
+        <button type="button" class="btn btn--small" id="alerts" hidden>Enable desktop alerts</button>
+        <span class="muted top__user" id="user-email"></span>
+        <button type="button" class="btn btn--small" id="logout">Sign out</button>
+      </div>
+    </header>
+
+    <main class="page">
+      <button type="button" class="banner" id="new-banner" hidden></button>
+
+      <section id="tab-videos" hidden>
+        <div class="page__head">
+          <h1>Videos</h1>
+          <button type="button" class="btn btn--gold" id="add-video">Upload new video</button>
+        </div>
+        <dl class="stats" id="video-stats"></dl>
+        <div class="toolbar">
+          <input type="search" id="video-search" placeholder="Search titles" aria-label="Search videos">
+          <select id="video-category" aria-label="Filter by category"></select>
+          <select id="video-state" aria-label="Filter by status">
+            <option value="">Published and drafts</option>
+            <option value="published">Published only</option>
+            <option value="draft">Drafts only</option>
+          </select>
+        </div>
+        <p class="empty" id="video-empty" role="status"></p>
+        <ul class="videos" id="video-list"></ul>
+      </section>
+
+      <section id="tab-categories" hidden>
+        <div class="page__head"><h1>Categories</h1></div>
+        <form class="add-row" id="category-form">
+          <input id="category-name" maxlength="60" required placeholder="New category name" aria-label="New category name">
+          <button class="btn btn--gold" type="submit">Add category</button>
+        </form>
+        <p class="muted">The order here is the order of the filters on your website. A category with videos cannot be deleted until you move them.</p>
+        <ul class="categories" id="category-list"></ul>
+      </section>
+
+      <section id="tab-settings" hidden>
+        <div class="page__head"><h1>Website Settings</h1></div>
+        <form class="settings" id="settings-form" novalidate>
+          <fieldset><legend>Hero</legend>
+            <label for="s-name">Portfolio name</label><input id="s-name" maxlength="60" placeholder="Bunny">
+            <label for="s-heading">Hero heading</label><input id="s-heading" maxlength="160" placeholder="Cuts with rhythm. Colour with intent.">
+            <label for="s-description">Hero description</label><textarea id="s-description" rows="4" maxlength="600"></textarea>
+            <label for="s-video">Background video (optional, MP4, up to 20 MB, plays muted)</label>
+            <input id="s-video" type="file" accept="video/mp4">
+            <p class="hint" id="s-video-current"></p>
+            <label class="check" id="s-video-remove-row" hidden><input type="checkbox" id="s-video-remove"> Remove current background video</label>
+          </fieldset>
+          <fieldset><legend>Showreel</legend>
+            <label for="s-showreel">Published video to feature as the showreel</label>
+            <select id="s-showreel"></select>
+          </fieldset>
+          <fieldset><legend>Skills and software</legend>
+            <p class="hint">Only what you can stand behind is shown publicly. Leave a list empty to keep the built-in text.</p>
+            <div class="tags" data-tags="skills"></div>
+            <div class="tags" data-tags="software"></div>
+          </fieldset>
+          <fieldset><legend>Contact and footer</legend>
+            <label for="s-email">Contact email (shown on the website)</label><input id="s-email" type="email" maxlength="200">
+            <p class="hint">Enquiry emails still go to the address in your NOTIFY_EMAIL setting.</p>
+            <p class="label">Social media links</p>
+            <div id="s-socials"></div>
+            <button type="button" class="btn btn--small" id="s-social-add">Add link</button>
+            <label for="s-footer">Footer text</label><input id="s-footer" maxlength="200" placeholder="Video Editor &amp; Visual Storyteller.">
+          </fieldset>
+          <p class="status" id="settings-status" role="alert"></p>
+          <div class="savebar"><button type="submit" class="btn btn--gold" id="settings-save">Save changes</button></div>
+        </form>
+      </section>
+
+      <section id="tab-enquiries" hidden>
+        <div class="page__head">
+          <h1>Client Enquiries</h1>
+          <button type="button" class="btn btn--small" id="refresh-enquiries">Refresh</button>
+        </div>
+        <dl class="stats" id="enquiry-stats"></dl>
+        <div class="toolbar">
+          <input type="search" id="enquiry-search" placeholder="Search name, email, phone or project" aria-label="Search enquiries">
+          <select id="enquiry-status" aria-label="Filter by status">
+            <option value="">All statuses</option>
+            <option>New</option><option>Contacted</option><option>Completed</option>
+          </select>
+        </div>
+        <p class="empty" id="enquiry-empty" role="status"></p>
+        <ul class="enquiries" id="enquiry-list"></ul>
+        <div class="center"><button type="button" class="btn" id="enquiry-more" hidden>Load older enquiries</button></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="editor" id="editor" aria-labelledby="editor-title">
+    <form id="video-form" novalidate>
+      <h2 id="editor-title">Upload new video</h2>
+      <div class="editor__grid">
+        <div class="wide"><label for="v-title">Title *</label><input id="v-title" name="title" maxlength="120" required></div>
+        <div class="wide"><label for="v-description">Description</label><textarea id="v-description" name="description" rows="4" maxlength="3000"></textarea></div>
+        <div><label for="v-category">Category *</label><select id="v-category" name="category" required></select></div>
+        <div><label for="v-source">Video source</label>
+          <select id="v-source" name="source">
+            <option value="upload">Upload a video file</option>
+            <option value="youtube">YouTube link</option>
+          </select></div>
+        <div class="wide" id="v-file-field"><label for="v-file" id="v-file-label">Video file *</label>
+          <input id="v-file" name="file" type="file" accept="video/*">
+          <p class="hint" id="v-file-hint">MP4 or MOV (H.264 / H.265) recommended. 1080p and 4K originals are supported.</p></div>
+        <div class="wide" id="v-youtube-field" hidden><label for="v-youtube">YouTube link *</label>
+          <input id="v-youtube" name="youtube" type="url" placeholder="https://youtu.be/…"></div>
+        <div class="wide"><label for="v-thumb">Thumbnail (JPG, PNG or WebP, up to 5 MB)</label>
+          <input id="v-thumb" name="thumbnail" type="file" accept="image/jpeg,image/png,image/webp">
+          <p class="hint">Optional. Without one, a frame from the video is used.</p>
+          <div class="thumb-preview" id="thumb-preview" hidden><img alt="Thumbnail preview">
+            <label class="check" id="thumb-remove-row"><input type="checkbox" id="thumb-remove"> Remove custom thumbnail</label></div></div>
+        <label class="check wide"><input type="checkbox" id="v-published" name="published"> Publish on the website</label>
+        <label class="check wide"><input type="checkbox" id="v-showreel" name="showreel"> Show in the Showreel section (replaces the current showreel)</label>
+      </div>
+      <div class="progress" id="progress" hidden>
+        <p id="progress-text" role="status"></p>
+        <progress id="progress-bar" max="100" value="0"></progress>
+      </div>
+      <p class="status" id="editor-status" role="alert"></p>
+      <div class="editor__actions">
+        <button type="button" class="btn" id="editor-cancel">Cancel</button>
+        <button type="submit" class="btn btn--gold" id="editor-save">Save video</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+</body>
+</html>

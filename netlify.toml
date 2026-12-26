@@ -1,0 +1,13 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # These values are meant to be public (they appear in the website's code),
+  # so Netlify's secret scanner should not block the build because of them.
+  SECRETS_SCAN_OMIT_KEYS = "SUPABASE_URL,SUPABASE_ANON_KEY,CLOUDINARY_CLOUD_NAME,SITE_URL,NOTIFY_EMAIL"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"

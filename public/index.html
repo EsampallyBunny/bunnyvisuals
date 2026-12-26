@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bunny — Video Editor | Short-form &amp; Long-form Editing in DaVinci Resolve</title>
+  <meta name="description" content="Bunny is a video editor working in DaVinci Resolve: short-form and long-form editing, color grading, transitions, VFX, cinematic and automotive edits. View the portfolio and send an enquiry.">
+  <meta name="theme-color" content="#0a0908">
+  <link rel="canonical" href="%SITE_URL%/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bunny — Video Editor">
+  <meta property="og:description" content="Short-form and long-form video editing in DaVinci Resolve.">
+  <meta property="og:url" content="%SITE_URL%/">
+  <meta property="og:image" content="%SITE_URL%/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..600&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Bunny",
+    "jobTitle": "Video Editor",
+    "url": "%SITE_URL%/",
+    "email": "mailto:esampallybunny083@gmail.com",
+    "knowsAbout": ["Video editing", "Color grading", "Visual effects", "DaVinci Resolve"],
+    "sameAs": ["https://www.instagram.com/nyx_.033/", "https://youtube.com/@bunny033-3"]
+  }
+  </script>
+  <script src="/js/config.js" defer></script>
+  <script src="/js/site.js" type="module"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <a class="logo" href="#home">BUNNY</a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav aria-label="Main">
+      <ul class="nav__links" id="menu">
+        <li><a href="#showreel">Showreel</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a class="nav__cta" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <span class="nav__progress" aria-hidden="true"></span>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="wrap hero__content">
+        <p class="kicker">Video editor · DaVinci Resolve</p>
+        <h1 class="hero__name" id="hero-name">Bunny</h1>
+        <p class="hero__lead" id="hero-lead">Cuts with <em>rhythm</em>.<br>Colour with <em>intent</em>.</p>
+        <p class="hero__text" id="hero-text">I edit short-form and long-form video — Reels, YouTube videos, cinematic and automotive edits — shaping raw footage with clean pacing, considered colour grading, transitions and visual effects.</p>
+        <div class="actions">
+          <a class="btn btn--gold" href="#showreel">Watch showreel</a>
+          <a class="btn" href="#contact">Start a project</a>
+        </div>
+      </div>
+      <div class="timeline" aria-hidden="true">
+        <div class="timeline__head"><span id="timecode">00:00:00:00</span><span>24 fps · 2.39:1</span></div>
+        <div class="timeline__tracks">
+          <div class="track track--v2"><i></i><i></i><i></i></div>
+          <div class="track track--v1"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="track track--a1"><i></i></div>
+          <span class="playhead"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="showreel">
+      <div class="wrap">
+        <header class="section__head" data-reveal>
+          <h2>Showreel</h2>
+          <p>A short run through my editing. Press play, then go full screen.</p>
+        </header>
+        <div class="reel" data-reveal>
+          <div class="reel__frame" id="reel-frame">
+            <p class="reel__empty">Showreel coming soon.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--panel" id="work">
+      <div class="wrap">
+        <header class="section__head" data-reveal>
+          <h2>Selected work</h2>
+          <p>Filter by the kind of edit you are looking for.</p>
+        </header>
+        <div class="filters" id="filters" role="group" aria-label="Filter projects by category"></div>
+        <p class="notice" id="work-message" role="status">Loading projects…</p>
+        <ul class="grid" id="grid"></ul>
+        <div class="center"><button class="btn" id="more" type="button" hidden>Show more</button></div>
+        <noscript><p class="notice">Turn on JavaScript to browse projects.</p></noscript>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap about">
+        <header class="section__head" data-reveal>
+          <h2>About me</h2>
+        </header>
+        <div class="about__text" data-reveal>
+          <p class="about__lead">I’m Bunny, a video editor who likes footage that feels like it belongs on a bigger screen.</p>
+          <p>I work in DaVinci Resolve on both short-form and long-form projects. Whether it is a thirty-second Reel or a full YouTube video, I focus on a clear story, timing that matches the sound, and a look that stays consistent from the first frame to the last.</p>
+          <dl class="facts">
+            <div><dt>Experience</dt><dd>Intermediate</dd></div>
+            <div><dt>Software</dt><dd>DaVinci Resolve</dd></div>
+            <div><dt>Formats</dt><dd>Short-form &amp; long-form</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--panel" id="skills">
+      <div class="wrap">
+        <header class="section__head" data-reveal>
+          <h2>Skills &amp; software</h2>
+          <p>What I can do with your footage.</p>
+        </header>
+        <ul class="skills" id="skills-list">
+          <li data-reveal><h3>Short-form editing</h3><p>Vertical Reels and short videos with a strong opening, tight cuts and sound-led pacing.</p></li>
+          <li data-reveal><h3>Long-form editing</h3><p>YouTube videos structured so the story stays clear and the energy holds.</p></li>
+          <li data-reveal><h3>Color grading</h3><p>Correction, shot matching and cinematic looks built on the Resolve color page.</p></li>
+          <li data-reveal><h3>Transitions</h3><p>Motion-matched and sound-driven transitions that move the viewer without distracting.</p></li>
+          <li data-reveal><h3>Visual effects</h3><p>VFX and compositing that support the shot.</p></li>
+          <li data-reveal><h3>Cinematic &amp; automotive edits</h3><p>Atmosphere, speed changes and beat-synced cuts for films, cars and bikes.</p></li>
+        </ul>
+        <div class="software" data-reveal>
+          <p class="software__label">Editing software</p>
+          <p class="software__name" id="software-name">DaVinci Resolve</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="wrap contact">
+        <div data-reveal>
+          <h2>Tell me about your project</h2>
+          <p class="contact__text">Send an enquiry — no account needed. Or reach me directly.</p>
+          <ul class="links" id="contact-links">
+            <li><span>Email</span><a href="mailto:esampallybunny083@gmail.com">esampallybunny083@gmail.com</a></li>
+            <li><span>Instagram</span><a href="https://www.instagram.com/nyx_.033/" target="_blank" rel="noopener">@nyx_.033</a></li>
+            <li><span>YouTube</span><a href="https://youtube.com/@bunny033-3?si=bOBXC3xKT7rcDUZF" target="_blank" rel="noopener">@bunny033-3</a></li>
+          </ul>
+        </div>
+
+        <form class="form" id="enquiry-form" novalidate data-reveal>
+          <div class="field"><label for="f-name">Client name *</label>
+            <input id="f-name" name="name" autocomplete="name" maxlength="100" required aria-describedby="error-name">
+            <p class="field__error" id="error-name"></p></div>
+          <div class="field"><label for="f-email">Email address *</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" maxlength="200" required aria-describedby="error-email">
+            <p class="field__error" id="error-email"></p></div>
+          <div class="field"><label for="f-phone">Phone number *</label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" required aria-describedby="error-phone">
+            <p class="field__error" id="error-phone"></p></div>
+          <div class="field"><label for="f-service">Service required *</label>
+            <select id="f-service" name="service" required aria-describedby="error-service"><option value="">Choose a service</option></select>
+            <p class="field__error" id="error-service"></p></div>
+          <div class="field field--wide"><label for="f-details">Project details *</label>
+            <textarea id="f-details" name="details" rows="5" maxlength="4000" required aria-describedby="error-details" placeholder="What are you making, how long is the footage, and when do you need it?"></textarea>
+            <p class="field__error" id="error-details"></p></div>
+          <div class="trap" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+          <div class="field--wide">
+            <button class="btn btn--gold btn--block" id="enquiry-submit" type="submit">Send enquiry</button>
+            <p class="form__status" id="form-status" role="status"></p>
+            <p class="form__privacy">Your details are stored privately and used only to reply to your enquiry.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p class="logo" id="footer-logo">BUNNY</p>
+      <ul id="footer-links">
+        <li><a href="https://www.instagram.com/nyx_.033/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://youtube.com/@bunny033-3?si=bOBXC3xKT7rcDUZF" target="_blank" rel="noopener">YouTube</a></li>
+        <li><a href="mailto:esampallybunny083@gmail.com">Email</a></li>
+      </ul>
+      <p><span id="footer-text" hidden></span> © <span id="year">2026</span> <span id="footer-name">Bunny</span></p>
+    </div>
+  </footer>
+</body>
+</html>
